@@ -5,14 +5,14 @@ pipeline {
         stage("Clone Code") {
             steps {
                 echo "🔁 Cloning the code from GitHub..."
-                git branch: "main", url: "https://github.com/arnavghost/angulardockers.git"
+                git branch: "main", url: "https://github.com/arnavghost/angularreact.git"
             }
         }
 
         stage("Clean Old Containers & Images") {
             steps {
                 echo "🧹 Removing old containers and images..."
-                shs '''
+                sh '''
                 cd hello-app
                 docker-compose down
                 '''
@@ -23,6 +23,7 @@ pipeline {
             steps {
                 echo "⚙️ Building Docker image..."
                 sh '''
+                cd hello-app
                 docker-compose up --build -d
                 '''
             }
